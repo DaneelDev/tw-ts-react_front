@@ -1,0 +1,39 @@
+ [
+    {
+      "id": 1,
+      "name": "Товар 1",
+      "price": 10.99,
+      "description": "Описание товара 1",
+      "imageUrl": "https://i.pinimg.com/236x/dc/8d/9f/dc8d9f86b3b8443584f2a25034128a66.jpg?nii=t",
+      "count": 5,
+      "categoryId": 1
+    },
+    {
+      "id": 2,
+      "name": "Товар 2",
+      "price": 14.99,
+      "description": "Описание товара 2",
+      "imageUrl": "https://i.pinimg.com/236x/67/a1/3e/67a13e82befc94c2df49d5128f79d97d.jpg",
+      "count": 5,
+      "categoryId": 1
+    },
+    {
+      "id": 3,
+      "name": "Товар 3",
+      "price": 9.99,
+      "description": "Описание товара 3",
+      "imageUrl": "https://i.pinimg.com/236x/74/a6/04/74a604b5e3651b696c8d95bff289edf8.jpg?nii=t",
+      "count": 0,
+      "categoryId": 3
+    },
+    {
+      "id": 4,
+      "name": "Товар 4",
+      "price": 9.99,
+      "description": "Описание товара 3",
+      "imageUrl": "https://i.pinimg.com/236x/3d/e1/e4/3de1e43928d4aaeba888011548f79ca9.jpg?nii=t",
+      "count": 100,
+      "categoryId": 2
+    }
+  ]
+

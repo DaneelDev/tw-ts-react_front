@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+.btn-filled{
+    @apply bg-pink-400 hover:bg-pink-600 active:bg-pink-300 transition-colors
+}
+
+.btn-empty{
+    @apply rounded-full border-pink-600 border-2 hover:bg-pink-600 active:bg-pink-300 transition-colors
+}
