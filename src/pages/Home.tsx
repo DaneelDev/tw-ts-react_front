@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ProductItem from '../components/ProductItem';
 import CategoryPanel from '../components/CategoryPanel';
 
-const categoryNames = ['Детские', 'Быт.химия', 'Продукты питания', 'Бип-боп'];
+const categoryNames = ['parfume 0', 'parfume 1', 'parfume 2', 'parfume 3'];
 
 export interface Product {
   id: number;

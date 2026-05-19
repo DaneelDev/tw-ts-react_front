@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import Header from "./components/Header";
 import Footer from './components/Footer';
+import Profile from './pages/Profile';
 
 import Home from './pages/Home'
 import { useDispatch, useSelector } from "react-redux";
@@ -11,6 +12,7 @@ import type { RootState, AppDispatch } from './redux/store';
 import { fetchProducts } from './redux/slices/productsSlice';
 
 import Cart from './pages/Cart';
+
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -30,6 +32,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home products={products} />} />
           <Route path="/cart" element={<Cart/>} />
+          <Route path="/profile" element={<Profile/>} />
         </Routes>
         <Footer />
       </div>

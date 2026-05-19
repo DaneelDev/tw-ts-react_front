@@ -25,7 +25,7 @@ function header() {
         <ul className="flex justify-end gap-2">
           <li>
             <Link
-              to="/cart"
+              to="/profile"
               className="btn-empty px-4 py-4 inline-flex items-center justify-center"
               aria-label="Профиль пользователя"
             >
