@@ -27,31 +27,50 @@ function CartItem({ item }: CartItemProps) {
   };
 
   return (
-    <div className='flex mx-2 mt-2 p-2 rounded-xl bg-pink-200'>
-      <img
-        src={item.product.imageUrl || 'https://via.placeholder.com/100x100'}
-        alt={item.product.name}
-        className='w-1/7 rounded-md'
-      />
-      <div className='flex-1 flex-col text-left ml-2 my-auto'>
-        <p className='font-bold'>{item.product.name}</p>
-        <p className='text-sm text-gray-600'>{item.product.description}</p>
-        <p className='font-medium'>{item.product.price.toFixed(2)} ₽</p>
+    <div className="flex flex-wrap items-start gap-4 mx-2 mt-2 p-4 rounded-xl bg-pink-100 border border-pink-200 sm:p-6">
+      <div className="w-full md:w-1/5 min-w-[80px]">
+        <img
+          src={item.product.imageUrl || 'https://via.placeholder.com/150x150'}
+          alt={item.product.name}
+          loading="lazy"
+          className="w-full h-auto rounded-lg object-cover"
+        />
       </div>
-      <div className="my-4 flex border-none rounded-lg overflow-hidden text-black">
-        <button
-          className="btn-filled px-3 py-2 rounded-l-xl"
-          aria-label="Уменьшить количество"
-          onClick={() => handleUpdateQuantity(item.quantity - 1)}
-        >−</button>
-        <span className="px-4 py-2 text-center min-w-10">{item.quantity}</span>
-        <button
-          className="btn-filled px-3 py-2 rounded-r-xl"
-          aria-label="Увеличить количество"
-          onClick={() => handleUpdateQuantity(item.quantity + 1)}
-        >+</button>
+
+      <div className="flex-1 w-full md:w-3/5 flex flex-col justify-center min-w-0">
+        <p className="font-bold text-lg truncate">{item.product.name}</p>
+        <p className="font-medium text-slate-700 mt-1">
+          {item.product.price.toFixed(2)} ₽
+        </p>
+      </div>
+
+      <div className="w-full md:w-1/5 flex justify-end min-w-30 mt-2 md:mt-0">
+        <div className="flex items-center rounded-xl overflow-hidden border border-slate-300 shadow-sm bg-white">
+          <button
+            type="button"
+            aria-label="Уменьшить количество"
+            onClick={() => handleUpdateQuantity(Math.max(1, item.quantity - 1))}
+            className="p-2 bg-transparent hover:bg-slate-50 text-slate-800 rounded-l-xl transition-colors"
+          >
+            −
+          </button>
+
+          <span className="px-6 py-2 text-center text-slate-900 font-medium min-w-6">
+            {item.quantity}
+          </span>
+
+          <button
+            type="button"
+            aria-label="Увеличить количество"
+            onClick={() => handleUpdateQuantity(item.quantity + 1)}
+            className="p-2 bg-transparent hover:bg-slate-50 text-slate-800 rounded-r-xl transition-colors"
+          >
+            +
+          </button>
+        </div>
       </div>
     </div>
+
   );
 }
 

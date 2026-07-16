@@ -46,64 +46,71 @@ function CardItem({ product }: CardItemProps) {
     : `https://via.placeholder.com/400x300?text=${encodeURIComponent(product.name)}`;
 
   return (
-    <div className="min-w-0 mt-4 bg-white rounded-2xl">
-      <ProductModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={product.name}
-        product={product}
-      />
+    <div className="min-w-0 mt-4 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+  <ProductModal
+    isOpen={isModalOpen}
+    onClose={() => setIsModalOpen(false)}
+    title={product.name}
+    product={product}
+  />
 
-      <img
-        onClick={() => setIsModalOpen(true)}
-        className="w-full h-48 object-cover pt-2 px-2"
-        src={imageSrc}
-        alt={product.name}
-      />
-      <div className="p-4">
-        <h3 className="font-bold text-xl mb-2 text-gray-800">{product.name}</h3>
+  <img
+    onClick={() => setIsModalOpen(true)}
+    className="w-full h-30 sm:h-35 md:h-45 lg:h-50 object-cover"
+    src={imageSrc}
+    alt={product.name}
+  />
 
-        {product.count > 0 ? (
-          <div className="flex justify-between items-center">
-            <span className="font-bold text-lg text-pink-600">{product.price.toFixed(2)}</span>
+  <div className="p-4 sm:p-5">
+    <h3 className="font-bold text-xl sm:text-2xl mb-3 text-gray-800 truncate line-clamp-2">
+      {product.name}
+    </h3>
 
-            {/* Кнопка зависимости от состояния */}
-            {isInCart ? (
-              // Если товар в корзине — показываем управление количеством
-              <div className="flex items-center gap-2 bg-pink-200 rounded-full ">
-                <button
-                  onClick={() => handleUpdateQuantity(quantityInCart - 1)}
-                  className="btn-filled px-3 py-2 rounded-l-full flex items-center justify-center"
-                >
-                  −
-                </button>
-                <span className="font-medium min-w-6 text-center">{quantityInCart}</span>
-                <button
-                  onClick={() => handleUpdateQuantity(quantityInCart + 1)}
-                  className="btn-filled px-3 py-2 rounded-r-full flex items-center justify-center"
-                >
-                  +
-                </button>
-              </div>
-            ) : (
-              // Если товара нет в корзине — кнопка «Добавить»
-              <button
-                onClick={handleAddToCart}
-                className="btn-filled px-4 py-2 rounded-xl"
-              >
-                Добавить
-              </button>
-            )}
-          </div>
-        ) : (
-          <div>
-            <button className="w-full bg-transparent border-2 border-pink-600 opacity-40 text-pink-600 font-bold py-2 px-4 rounded">
-              Нет в наличии
+    {product.count > 0 ? (
+      <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+        <span className="font-bold text-lg sm:text-xl text-pink-600 order-first sm:order-first">
+          {product.price.toFixed(2)}
+        </span>
+
+        {isInCart ? (
+          <div className="flex items-center gap-2  rounded-full w-full sm:w-auto">
+            <button
+              onClick={() => handleUpdateQuantity(quantityInCart - 1)}
+              className="bg-pink-600 text-white px-3 py-2 rounded-l-full hover:bg-pink-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed w-10 sm:w-12 flex items-center justify-center"
+            >
+              −
+            </button>
+            <span className="font-medium min-w-6 text-center text-gray-700">
+              {quantityInCart}
+            </span>
+            <button
+              onClick={() => handleUpdateQuantity(quantityInCart + 1)}
+              className="bg-pink-600 text-white px-3 py-2 rounded-r-full hover:bg-pink-700 transition-colors w-10 sm:w-12 flex items-center justify-center"
+            >
+              +
             </button>
           </div>
+        ) : (
+          <button
+            onClick={handleAddToCart}
+            className="w-full sm:w-auto bg-pink-600 text-white font-medium px-6 py-3 rounded-xl hover:bg-pink-700 active:scale-95 transition-all shadow-md hover:shadow-lg order-last sm:order-last"
+          >
+            Добавить
+          </button>
         )}
       </div>
-    </div>
+    ) : (
+      <button
+        type="button"
+        className="w-full bg-gray-100 border-2 border-gray-300 text-gray-500 font-bold px-4 py-3 rounded-xl cursor-not-allowed select-none mt-1"
+      >
+        Нет в наличии
+      </button>
+    )}
+  </div>
+</div>
+
+
   );
 }
 

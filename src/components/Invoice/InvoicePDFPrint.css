@@ -1,0 +1,72 @@
+.invoice-pdf {
+  background: #fff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.invoice-title { font-size: 28px; font-weight: bold; color: #1f2937; }
+.invoice-id { color: #6b7280; }
+.invoice-dates { text-align: right; }
+.invoice-due { color: #dc2626; }
+
+.invoice-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.invoice-parties h2 { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+.invoice-parties p { color: #374151; }
+
+.invoice-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+.invoice-table th, .invoice-table td {
+  border: 1px solid #d1d5db;
+  padding: 12px;
+}
+.invoice-table th {
+  background: #f3f4f6;
+  text-align: left;
+}
+
+.invoice-total {
+  background: #f9fafb;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.invoice-total > div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.invoice-total-final {
+  font-weight: bold;
+  font-size: 18px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.invoice-notes {
+  margin-top: 24px;
+}
+.invoice-notes h3 {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.invoice-notes p {
+  color: #6b7280;
+  font-size: 14px;
+}

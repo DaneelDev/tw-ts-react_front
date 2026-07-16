@@ -18,7 +18,7 @@ export interface ProductsState {
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
   async () => {
-    const response = await fetch('/products.json');
+    const response = await fetch('/products.json'); // Новый URL API http://localhost:8080/api/products
 
     if (!response.ok) {
       throw new Error('Ошибка загрузки данных');
@@ -28,6 +28,7 @@ export const fetchProducts = createAsyncThunk(
     return data as Product[];
   }
 );
+
 
 const initialState: ProductsState = {
   items: [],
